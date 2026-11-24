@@ -1,0 +1,431 @@
+{
+  "_comment": "Catálogo curado de sites de referência (mín. 20). 'segments' liga o site aos segmentos do formulário. Revisar tags e conferir cada link antes de usar. Sites mudam de visual com o tempo.",
+  "items": [
+    {
+      "id": "coursera",
+      "name": "Coursera",
+      "url": "https://www.coursera.org",
+      "description": "plataforma de cursos online",
+      "segments": [
+        "educacao"
+      ],
+      "tags": [
+        "minimalista",
+        "confiavel",
+        "moderno"
+      ]
+    },
+    {
+      "id": "khan-academy",
+      "name": "Khan Academy",
+      "url": "https://pt.khanacademy.org",
+      "description": "plataforma educacional gratuita",
+      "segments": [
+        "educacao"
+      ],
+      "tags": [
+        "acolhedor",
+        "calmo",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo",
+      "url": "https://www.duolingo.com",
+      "description": "aplicativo de aprendizado de idiomas",
+      "segments": [
+        "educacao"
+      ],
+      "tags": [
+        "divertido",
+        "energetico",
+        "acolhedor"
+      ]
+    },
+    {
+      "id": "headspace",
+      "name": "Headspace",
+      "url": "https://www.headspace.com",
+      "description": "aplicativo de meditação e saúde mental",
+      "segments": [
+        "saude",
+        "esporte-bemestar"
+      ],
+      "tags": [
+        "calmo",
+        "acolhedor",
+        "divertido"
+      ]
+    },
+    {
+      "id": "calm",
+      "name": "Calm",
+      "url": "https://www.calm.com",
+      "description": "aplicativo de meditação e sono",
+      "segments": [
+        "saude",
+        "esporte-bemestar"
+      ],
+      "tags": [
+        "calmo",
+        "natural",
+        "minimalista"
+      ]
+    },
+    {
+      "id": "mayo-clinic",
+      "name": "Mayo Clinic",
+      "url": "https://www.mayoclinic.org",
+      "description": "instituição de saúde e informação médica",
+      "segments": [
+        "saude"
+      ],
+      "tags": [
+        "confiavel",
+        "tradicional",
+        "robusto"
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "url": "https://stripe.com",
+      "description": "infraestrutura de pagamentos online",
+      "segments": [
+        "financas",
+        "tecnologia"
+      ],
+      "tags": [
+        "moderno",
+        "sofisticado",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "nubank",
+      "name": "Nubank",
+      "url": "https://nubank.com.br",
+      "description": "banco digital",
+      "segments": [
+        "financas"
+      ],
+      "tags": [
+        "moderno",
+        "divertido",
+        "energetico"
+      ]
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "url": "https://wise.com",
+      "description": "transferências internacionais de dinheiro",
+      "segments": [
+        "financas"
+      ],
+      "tags": [
+        "moderno",
+        "confiavel",
+        "acolhedor"
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "url": "https://linear.app",
+      "description": "ferramenta de gestão de projetos de software",
+      "segments": [
+        "tecnologia"
+      ],
+      "tags": [
+        "minimalista",
+        "moderno",
+        "sofisticado"
+      ]
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "url": "https://vercel.com",
+      "description": "plataforma de hospedagem para desenvolvedores",
+      "segments": [
+        "tecnologia"
+      ],
+      "tags": [
+        "minimalista",
+        "moderno",
+        "robusto"
+      ]
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "url": "https://www.figma.com",
+      "description": "ferramenta de design de interfaces",
+      "segments": [
+        "tecnologia"
+      ],
+      "tags": [
+        "criativo",
+        "moderno",
+        "divertido"
+      ]
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "url": "https://www.notion.com",
+      "description": "ferramenta de notas e organização",
+      "segments": [
+        "tecnologia"
+      ],
+      "tags": [
+        "minimalista",
+        "calmo",
+        "acolhedor"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "url": "https://www.apple.com/br/",
+      "description": "fabricante de dispositivos eletrônicos",
+      "segments": [
+        "tecnologia"
+      ],
+      "tags": [
+        "minimalista",
+        "sofisticado",
+        "moderno"
+      ]
+    },
+    {
+      "id": "mailchimp",
+      "name": "Mailchimp",
+      "url": "https://mailchimp.com",
+      "description": "plataforma de marketing por e-mail",
+      "segments": [
+        "tecnologia"
+      ],
+      "tags": [
+        "divertido",
+        "criativo",
+        "acolhedor"
+      ]
+    },
+    {
+      "id": "ifood",
+      "name": "iFood",
+      "url": "https://www.ifood.com.br",
+      "description": "aplicativo de entrega de comida",
+      "segments": [
+        "alimentacao"
+      ],
+      "tags": [
+        "energetico",
+        "divertido",
+        "moderno"
+      ]
+    },
+    {
+      "id": "sweetgreen",
+      "name": "Sweetgreen",
+      "url": "https://www.sweetgreen.com",
+      "description": "rede de restaurantes de saladas",
+      "segments": [
+        "alimentacao"
+      ],
+      "tags": [
+        "natural",
+        "moderno",
+        "acolhedor"
+      ]
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "url": "https://www.starbucks.com.br",
+      "description": "rede de cafeterias",
+      "segments": [
+        "alimentacao"
+      ],
+      "tags": [
+        "acolhedor",
+        "tradicional",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "url": "https://www.airbnb.com.br",
+      "description": "plataforma de hospedagem",
+      "segments": [
+        "turismo"
+      ],
+      "tags": [
+        "acolhedor",
+        "moderno",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Booking.com",
+      "url": "https://www.booking.com",
+      "description": "plataforma de reservas de viagem",
+      "segments": [
+        "turismo"
+      ],
+      "tags": [
+        "confiavel",
+        "robusto",
+        "moderno"
+      ]
+    },
+    {
+      "id": "glossier",
+      "name": "Glossier",
+      "url": "https://www.glossier.com",
+      "description": "marca de cosméticos",
+      "segments": [
+        "moda-beleza"
+      ],
+      "tags": [
+        "minimalista",
+        "acolhedor",
+        "natural"
+      ]
+    },
+    {
+      "id": "aesop",
+      "name": "Aesop",
+      "url": "https://www.aesop.com",
+      "description": "marca de cosméticos e cuidados pessoais",
+      "segments": [
+        "moda-beleza"
+      ],
+      "tags": [
+        "sofisticado",
+        "natural",
+        "minimalista"
+      ]
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "url": "https://www.nike.com",
+      "description": "marca de artigos esportivos",
+      "segments": [
+        "esporte-bemestar",
+        "moda-beleza"
+      ],
+      "tags": [
+        "energetico",
+        "robusto",
+        "moderno"
+      ]
+    },
+    {
+      "id": "patagonia",
+      "name": "Patagonia",
+      "url": "https://www.patagonia.com",
+      "description": "marca de roupas para atividades ao ar livre",
+      "segments": [
+        "sustentabilidade",
+        "esporte-bemestar",
+        "moda-beleza"
+      ],
+      "tags": [
+        "natural",
+        "robusto",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "ecosia",
+      "name": "Ecosia",
+      "url": "https://www.ecosia.org",
+      "description": "buscador que financia plantio de árvores",
+      "segments": [
+        "sustentabilidade",
+        "tecnologia"
+      ],
+      "tags": [
+        "natural",
+        "acolhedor",
+        "moderno"
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "url": "https://www.spotify.com",
+      "description": "serviço de streaming de música",
+      "segments": [
+        "entretenimento"
+      ],
+      "tags": [
+        "energetico",
+        "criativo",
+        "moderno"
+      ]
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "url": "https://www.netflix.com",
+      "description": "serviço de streaming de vídeo",
+      "segments": [
+        "entretenimento"
+      ],
+      "tags": [
+        "moderno",
+        "robusto",
+        "energetico"
+      ]
+    },
+    {
+      "id": "gov-br",
+      "name": "gov.br",
+      "url": "https://www.gov.br",
+      "description": "portal de serviços do governo federal",
+      "segments": [
+        "servicos-publicos"
+      ],
+      "tags": [
+        "confiavel",
+        "tradicional",
+        "robusto"
+      ]
+    },
+    {
+      "id": "portal-piaui",
+      "name": "Portal do Piauí",
+      "url": "https://www.pi.gov.br",
+      "description": "portal de serviços do governo do Piauí",
+      "segments": [
+        "servicos-publicos"
+      ],
+      "tags": [
+        "confiavel",
+        "acolhedor"
+      ]
+    },
+    {
+      "id": "island-is",
+      "name": "Island.is",
+      "url": "https://island.is/en",
+      "description": "portal de serviços do governo da Islândia",
+      "segments": [
+        "servicos-publicos"
+      ],
+      "tags": [
+        "minimalista",
+        "moderno",
+        "confiavel"
+      ]
+    }
+  ]
+}

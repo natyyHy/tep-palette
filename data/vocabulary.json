@@ -1,0 +1,65 @@
+{
+  "_comment": "Vocabulário controlado: 12 adjetivos de sensação. O id é usado como tag nos catálogos.",
+  "terms": [
+    {
+      "id": "confiavel",
+      "label": "confiável",
+      "hint": "transmite segurança e credibilidade"
+    },
+    {
+      "id": "acolhedor",
+      "label": "acolhedor",
+      "hint": "transmite proximidade e receptividade"
+    },
+    {
+      "id": "moderno",
+      "label": "moderno",
+      "hint": "transmite atualidade e inovação"
+    },
+    {
+      "id": "calmo",
+      "label": "calmo",
+      "hint": "transmite tranquilidade e serenidade"
+    },
+    {
+      "id": "tradicional",
+      "label": "tradicional",
+      "hint": "transmite solidez e consolidação no tempo"
+    },
+    {
+      "id": "energetico",
+      "label": "energético",
+      "hint": "transmite movimento, intensidade e vitalidade"
+    },
+    {
+      "id": "minimalista",
+      "label": "minimalista",
+      "hint": "transmite simplicidade, com poucos elementos e muito espaço livre"
+    },
+    {
+      "id": "sofisticado",
+      "label": "sofisticado",
+      "hint": "transmite refinamento e elegância"
+    },
+    {
+      "id": "divertido",
+      "label": "divertido",
+      "hint": "transmite leveza, humor e descontração"
+    },
+    {
+      "id": "criativo",
+      "label": "criativo",
+      "hint": "transmite originalidade e expressividade"
+    },
+    {
+      "id": "natural",
+      "label": "natural",
+      "hint": "transmite proximidade com a natureza e o orgânico"
+    },
+    {
+      "id": "robusto",
+      "label": "robusto",
+      "hint": "transmite firmeza, força e durabilidade"
+    }
+  ]
+}

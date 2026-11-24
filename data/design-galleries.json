@@ -1,0 +1,23 @@
+{
+  "_comment": "Links de busca em galerias de design, usados quando nenhuma referência do catálogo combina (RF10). Substituir {query} pelo termo de busca codificado (encodeURIComponent). Testar cada modelo de URL.",
+  "items": [
+    {
+      "id": "dribbble",
+      "name": "Dribbble",
+      "url": "https://dribbble.com",
+      "searchUrlTemplate": "https://dribbble.com/search/{query}"
+    },
+    {
+      "id": "behance",
+      "name": "Behance",
+      "url": "https://www.behance.net",
+      "searchUrlTemplate": "https://www.behance.net/search/projects?search={query}"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "url": "https://www.pinterest.com",
+      "searchUrlTemplate": "https://www.pinterest.com/search/pins/?q={query}"
+    }
+  ]
+}

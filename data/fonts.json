@@ -1,0 +1,512 @@
+{
+  "_comment": "Catálogo curado de fontes do Google Fonts (mín. 30). 'roles' indica se serve para título (heading), texto (body) ou ambos. Tags são heurísticas, sujeitas à revisão da autora.",
+  "items": [
+    {
+      "id": "inter",
+      "name": "Inter",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "minimalista",
+        "moderno",
+        "confiavel"
+      ],
+      "url": "https://fonts.google.com/specimen/Inter"
+    },
+    {
+      "id": "roboto",
+      "name": "Roboto",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "moderno",
+        "confiavel"
+      ],
+      "url": "https://fonts.google.com/specimen/Roboto"
+    },
+    {
+      "id": "open-sans",
+      "name": "Open Sans",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "acolhedor",
+        "confiavel",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/Open+Sans"
+    },
+    {
+      "id": "lato",
+      "name": "Lato",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "acolhedor",
+        "calmo",
+        "confiavel"
+      ],
+      "url": "https://fonts.google.com/specimen/Lato"
+    },
+    {
+      "id": "poppins",
+      "name": "Poppins",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "moderno",
+        "divertido",
+        "criativo"
+      ],
+      "url": "https://fonts.google.com/specimen/Poppins"
+    },
+    {
+      "id": "montserrat",
+      "name": "Montserrat",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "moderno",
+        "sofisticado",
+        "energetico"
+      ],
+      "url": "https://fonts.google.com/specimen/Montserrat"
+    },
+    {
+      "id": "nunito",
+      "name": "Nunito",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "acolhedor",
+        "divertido",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/Nunito"
+    },
+    {
+      "id": "source-sans-3",
+      "name": "Source Sans 3",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "confiavel",
+        "minimalista",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/Source+Sans+3"
+    },
+    {
+      "id": "work-sans",
+      "name": "Work Sans",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "minimalista",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/Work+Sans"
+    },
+    {
+      "id": "dm-sans",
+      "name": "DM Sans",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "minimalista",
+        "moderno",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/DM+Sans"
+    },
+    {
+      "id": "manrope",
+      "name": "Manrope",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "moderno",
+        "sofisticado",
+        "minimalista"
+      ],
+      "url": "https://fonts.google.com/specimen/Manrope"
+    },
+    {
+      "id": "raleway",
+      "name": "Raleway",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "sofisticado",
+        "minimalista",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/Raleway"
+    },
+    {
+      "id": "quicksand",
+      "name": "Quicksand",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "divertido",
+        "acolhedor",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/Quicksand"
+    },
+    {
+      "id": "fira-sans",
+      "name": "Fira Sans",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "robusto",
+        "confiavel",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/Fira+Sans"
+    },
+    {
+      "id": "ibm-plex-sans",
+      "name": "IBM Plex Sans",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "confiavel",
+        "robusto",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/IBM+Plex+Sans"
+    },
+    {
+      "id": "rubik",
+      "name": "Rubik",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "energetico",
+        "divertido",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/Rubik"
+    },
+    {
+      "id": "cabin",
+      "name": "Cabin",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "natural",
+        "acolhedor",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/Cabin"
+    },
+    {
+      "id": "josefin-sans",
+      "name": "Josefin Sans",
+      "category": "sans-serif",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "minimalista",
+        "sofisticado",
+        "criativo"
+      ],
+      "url": "https://fonts.google.com/specimen/Josefin+Sans"
+    },
+    {
+      "id": "space-grotesk",
+      "name": "Space Grotesk",
+      "category": "sans-serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "criativo",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/Space+Grotesk"
+    },
+    {
+      "id": "oswald",
+      "name": "Oswald",
+      "category": "sans-serif",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "robusto",
+        "energetico"
+      ],
+      "url": "https://fonts.google.com/specimen/Oswald"
+    },
+    {
+      "id": "lora",
+      "name": "Lora",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "confiavel",
+        "tradicional",
+        "natural"
+      ],
+      "url": "https://fonts.google.com/specimen/Lora"
+    },
+    {
+      "id": "playfair-display",
+      "name": "Playfair Display",
+      "category": "serif",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "sofisticado",
+        "tradicional"
+      ],
+      "url": "https://fonts.google.com/specimen/Playfair+Display"
+    },
+    {
+      "id": "merriweather",
+      "name": "Merriweather",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "confiavel",
+        "tradicional",
+        "robusto"
+      ],
+      "url": "https://fonts.google.com/specimen/Merriweather"
+    },
+    {
+      "id": "libre-baskerville",
+      "name": "Libre Baskerville",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "tradicional",
+        "confiavel",
+        "sofisticado"
+      ],
+      "url": "https://fonts.google.com/specimen/Libre+Baskerville"
+    },
+    {
+      "id": "cormorant-garamond",
+      "name": "Cormorant Garamond",
+      "category": "serif",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "sofisticado",
+        "tradicional",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/Cormorant+Garamond"
+    },
+    {
+      "id": "pt-serif",
+      "name": "PT Serif",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "tradicional",
+        "confiavel",
+        "calmo"
+      ],
+      "url": "https://fonts.google.com/specimen/PT+Serif"
+    },
+    {
+      "id": "crimson-text",
+      "name": "Crimson Text",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "tradicional",
+        "calmo",
+        "sofisticado"
+      ],
+      "url": "https://fonts.google.com/specimen/Crimson+Text"
+    },
+    {
+      "id": "alegreya",
+      "name": "Alegreya",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "natural",
+        "tradicional",
+        "acolhedor"
+      ],
+      "url": "https://fonts.google.com/specimen/Alegreya"
+    },
+    {
+      "id": "dm-serif-display",
+      "name": "DM Serif Display",
+      "category": "serif",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "sofisticado",
+        "criativo",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/DM+Serif+Display"
+    },
+    {
+      "id": "roboto-slab",
+      "name": "Roboto Slab",
+      "category": "serif",
+      "roles": [
+        "heading",
+        "body"
+      ],
+      "tags": [
+        "robusto",
+        "confiavel",
+        "moderno"
+      ],
+      "url": "https://fonts.google.com/specimen/Roboto+Slab"
+    },
+    {
+      "id": "fredoka",
+      "name": "Fredoka",
+      "category": "sans-serif",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "divertido",
+        "acolhedor"
+      ],
+      "url": "https://fonts.google.com/specimen/Fredoka"
+    },
+    {
+      "id": "bebas-neue",
+      "name": "Bebas Neue",
+      "category": "display",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "energetico",
+        "robusto"
+      ],
+      "url": "https://fonts.google.com/specimen/Bebas+Neue"
+    },
+    {
+      "id": "abril-fatface",
+      "name": "Abril Fatface",
+      "category": "display",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "criativo",
+        "sofisticado",
+        "energetico"
+      ],
+      "url": "https://fonts.google.com/specimen/Abril+Fatface"
+    },
+    {
+      "id": "pacifico",
+      "name": "Pacifico",
+      "category": "handwriting",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "divertido",
+        "criativo"
+      ],
+      "url": "https://fonts.google.com/specimen/Pacifico"
+    },
+    {
+      "id": "caveat",
+      "name": "Caveat",
+      "category": "handwriting",
+      "roles": [
+        "heading"
+      ],
+      "tags": [
+        "natural",
+        "criativo",
+        "acolhedor"
+      ],
+      "url": "https://fonts.google.com/specimen/Caveat"
+    }
+  ]
+}

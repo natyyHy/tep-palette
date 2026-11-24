@@ -1,0 +1,105 @@
+{
+  "_comment": "Opções das listas do formulário (Figura 3/4 do protótipo). Sugestão inicial: a autora decide a lista final.",
+  "projectTypes": [
+    {
+      "id": "site",
+      "label": "Site"
+    },
+    {
+      "id": "app-movel",
+      "label": "Aplicativo móvel"
+    },
+    {
+      "id": "sistema-web",
+      "label": "Sistema web"
+    },
+    {
+      "id": "loja-virtual",
+      "label": "Loja virtual"
+    },
+    {
+      "id": "landing-page",
+      "label": "Landing page"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfólio"
+    }
+  ],
+  "segments": [
+    {
+      "id": "educacao",
+      "label": "Educação"
+    },
+    {
+      "id": "saude",
+      "label": "Saúde"
+    },
+    {
+      "id": "financas",
+      "label": "Finanças"
+    },
+    {
+      "id": "tecnologia",
+      "label": "Tecnologia"
+    },
+    {
+      "id": "alimentacao",
+      "label": "Alimentação"
+    },
+    {
+      "id": "turismo",
+      "label": "Turismo"
+    },
+    {
+      "id": "moda-beleza",
+      "label": "Moda e beleza"
+    },
+    {
+      "id": "esporte-bemestar",
+      "label": "Esporte e bem-estar"
+    },
+    {
+      "id": "entretenimento",
+      "label": "Entretenimento"
+    },
+    {
+      "id": "sustentabilidade",
+      "label": "Sustentabilidade"
+    },
+    {
+      "id": "servicos-publicos",
+      "label": "Serviços públicos"
+    }
+  ],
+  "audiences": [
+    {
+      "id": "criancas",
+      "label": "Crianças"
+    },
+    {
+      "id": "adolescentes",
+      "label": "Adolescentes"
+    },
+    {
+      "id": "jovens",
+      "label": "Jovens"
+    },
+    {
+      "id": "adultos",
+      "label": "Adultos"
+    },
+    {
+      "id": "adultos-jovens",
+      "label": "Adultos e Jovens"
+    },
+    {
+      "id": "idosos",
+      "label": "Idosos"
+    },
+    {
+      "id": "publico-geral",
+      "label": "Público geral"
+    }
+  ]
+}

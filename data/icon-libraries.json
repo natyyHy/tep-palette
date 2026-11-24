@@ -1,0 +1,135 @@
+{
+  "_comment": "Catálogo curado de bibliotecas de ícones. 'style' é a descrição curta exibida na tela (ex.: 'linear · traço fino').",
+  "items": [
+    {
+      "id": "lucide",
+      "name": "Lucide",
+      "url": "https://lucide.dev",
+      "style": "linear · traço fino",
+      "tags": [
+        "minimalista",
+        "moderno",
+        "calmo"
+      ]
+    },
+    {
+      "id": "phosphor",
+      "name": "Phosphor",
+      "url": "https://phosphoricons.com",
+      "style": "arredondado · seis pesos",
+      "tags": [
+        "acolhedor",
+        "criativo",
+        "moderno"
+      ]
+    },
+    {
+      "id": "material-symbols",
+      "name": "Material Symbols",
+      "url": "https://fonts.google.com/icons",
+      "style": "contorno ou preenchido · padrão do Google",
+      "tags": [
+        "confiavel",
+        "robusto",
+        "moderno"
+      ]
+    },
+    {
+      "id": "heroicons",
+      "name": "Heroicons",
+      "url": "https://heroicons.com",
+      "style": "traço simples · contorno ou sólido",
+      "tags": [
+        "minimalista",
+        "moderno",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "tabler",
+      "name": "Tabler Icons",
+      "url": "https://tabler.io/icons",
+      "style": "linear · grande variedade",
+      "tags": [
+        "minimalista",
+        "moderno"
+      ]
+    },
+    {
+      "id": "remix-icon",
+      "name": "Remix Icon",
+      "url": "https://remixicon.com",
+      "style": "contorno ou preenchido · neutro",
+      "tags": [
+        "moderno",
+        "robusto"
+      ]
+    },
+    {
+      "id": "bootstrap-icons",
+      "name": "Bootstrap Icons",
+      "url": "https://icons.getbootstrap.com",
+      "style": "geométrico · simples",
+      "tags": [
+        "confiavel",
+        "robusto",
+        "tradicional"
+      ]
+    },
+    {
+      "id": "font-awesome",
+      "name": "Font Awesome",
+      "url": "https://fontawesome.com/icons",
+      "style": "clássico · muito difundido",
+      "tags": [
+        "confiavel",
+        "tradicional",
+        "robusto"
+      ]
+    },
+    {
+      "id": "ionicons",
+      "name": "Ionicons",
+      "url": "https://ionic.io/ionicons",
+      "style": "arredondado · amigável",
+      "tags": [
+        "divertido",
+        "acolhedor",
+        "moderno"
+      ]
+    },
+    {
+      "id": "iconoir",
+      "name": "Iconoir",
+      "url": "https://iconoir.com",
+      "style": "linear fino · elegante",
+      "tags": [
+        "sofisticado",
+        "minimalista",
+        "criativo"
+      ]
+    },
+    {
+      "id": "core-neon",
+      "name": "CoreNeon",
+      "url": "https://www.streamlinehq.com/icons/core-neon",
+      "style": "neon · traço luminoso",
+      "tags": [
+        "energetico",
+        "divertido",
+        "criativo"
+      ]
+    },
+    {
+      "id": "noun-project",
+      "name": "Noun Project",
+      "url": "https://thenounproject.com/browse/icons/term/hand-drawn/",
+      "style": "desenhado à mão",
+      "tags": [
+        "natural",
+        "acolhedor",
+        "criativo"
+      ]
+    }
+  ]
+}
