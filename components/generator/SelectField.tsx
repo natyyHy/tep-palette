@@ -7,12 +7,12 @@ interface Props {
   label: string;
   options: FormOption[];
   value: string;
-  errors?: string[];
+  error?: string;
   onChange: (value: string) => void;
 }
 
 // <select> nativo (acessível de graça) com o visual de pílula do Figma.
-export function SelectField({ id, label, options, value, errors, onChange }: Props) {
+export function SelectField({ id, label, options, value, error, onChange }: Props) {
   const errorId = `${id}-erro`;
   return (
     <div>
@@ -24,8 +24,8 @@ export function SelectField({ id, label, options, value, errors, onChange }: Pro
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          aria-invalid={errors?.length ? true : undefined}
-          aria-describedby={errors?.length ? errorId : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           className="h-40 w-full appearance-none rounded-pill border border-neutral/60 bg-bg/60 pr-44 pl-17 font-poppins text-12 leading-figma-relaxed text-white"
         >
           <option value="">Selecione</option>
@@ -40,7 +40,7 @@ export function SelectField({ id, label, options, value, errors, onChange }: Pro
           aria-hidden="true"
         />
       </div>
-      <FieldError id={errorId} messages={errors} />
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }

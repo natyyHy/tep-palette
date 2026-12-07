@@ -1,62 +1,60 @@
-// Acesso aos catálogos curados de /data. É o único módulo que lê os JSONs;
-// o resto do sistema pede itens por id aqui.
+import "server-only";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type {
-  DesignGalleryItem,
+  CatalogSnapshot,
+  CompactCatalogs,
+  DesignGallery,
   FontItem,
-  FormOption,
-  IconLibraryItem,
+  FormOptions,
+  IconLibrary,
   ReferenceItem,
   VocabularyTerm,
-} from "./catalog-types.ts";
-import vocabularyJson from "../data/vocabulary.json" with { type: "json" };
-import formOptionsJson from "../data/form-options.json" with { type: "json" };
-import fontsJson from "../data/fonts.json" with { type: "json" };
-import iconsJson from "../data/icon-libraries.json" with { type: "json" };
-import referencesJson from "../data/references.json" with { type: "json" };
-import galleriesJson from "../data/design-galleries.json" with { type: "json" };
+} from "./catalog-types";
 
-// O formato dos JSONs é garantido por scripts/validate-catalogs.mjs; aqui só tipamos.
-export const vocabulary = vocabularyJson.terms as VocabularyTerm[];
-export const formOptions = formOptionsJson as {
-  projectTypes: FormOption[];
-  segments: FormOption[];
-  audiences: FormOption[];
-};
-export const fonts = fontsJson.items as FontItem[];
-export const iconLibraries = iconsJson.items as IconLibraryItem[];
-export const references = referencesJson.items as ReferenceItem[];
-export const designGalleries = galleriesJson.items as DesignGalleryItem[];
+const DATA_DIR = join(process.cwd(), "data");
 
-type WithId = { id: string };
-
-// Tupla não vazia: é o formato que z.enum espera.
-export const idsOf = (items: WithId[]) => items.map((i) => i.id) as [string, ...string[]];
-
-function byId<T extends WithId>(items: T[]) {
-  const map = new Map(items.map((i) => [i.id, i]));
-  return (id: string): T | undefined => map.get(id);
+function readJson<T>(file: string): T {
+  return JSON.parse(readFileSync(join(DATA_DIR, file), "utf8")) as T;
 }
 
-export const findFont = byId(fonts);
-export const findIconLibrary = byId(iconLibraries);
-export const findReference = byId(references);
-export const findTerm = byId(vocabulary);
+let snapshot: CatalogSnapshot | null = null;
 
-export const labelOf = (options: FormOption[], id: string) => options.find((o) => o.id === id)?.label ?? id;
-
-/** Links de busca nas galerias de design (RF10), montados com tipo de projeto + segmento. */
-export function galleryLinks(projectType: string, segment: string) {
-  const query = encodeURIComponent(
-    `${labelOf(formOptions.projectTypes, projectType)} ${labelOf(formOptions.segments, segment)}`,
-  );
-  return designGalleries.map((g) => ({ name: g.name, url: g.searchUrlTemplate.replace("{query}", query) }));
+export function getCatalogs(): CatalogSnapshot {
+  if (!snapshot) {
+    snapshot = {
+      vocabulary: readJson<{ terms: VocabularyTerm[] }>("vocabulary.json").terms,
+      formOptions: readJson<FormOptions>("form-options.json"),
+      fonts: readJson<{ items: FontItem[] }>("fonts.json").items,
+      iconLibraries: readJson<{ items: IconLibrary[] }>("icon-libraries.json").items,
+      references: readJson<{ items: ReferenceItem[] }>("references.json").items,
+      designGalleries: readJson<{ items: DesignGallery[] }>("design-galleries.json").items,
+    };
+  }
+  return snapshot;
 }
 
-// Versão enxuta enviada ao Gemini (CATALOGOS.md, "Como o pedido é montado").
-export function compactCatalogs() {
+export function toCompactCatalogs(source: CatalogSnapshot): CompactCatalogs {
   return {
-    fonts: fonts.map(({ id, name, category, roles, tags }) => ({ id, name, category, roles, tags })),
-    iconLibraries: iconLibraries.map(({ id, name, style, tags }) => ({ id, name, style, tags })),
-    references: references.map(({ id, name, segments, tags }) => ({ id, name, segments, tags })),
+    fonts: source.fonts.map((font) => ({
+      id: font.id,
+      name: font.name,
+      category: font.category,
+      roles: font.roles,
+      tags: font.tags,
+    })),
+    iconLibraries: source.iconLibraries.map((icon) => ({
+      id: icon.id,
+      name: icon.name,
+      style: icon.style,
+      tags: icon.tags,
+    })),
+    references: source.references.map((reference) => ({
+      id: reference.id,
+      name: reference.name,
+      description: reference.description,
+      segments: reference.segments,
+      tags: reference.tags,
+    })),
   };
 }

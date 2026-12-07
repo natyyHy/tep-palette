@@ -1,11 +1,7 @@
-// Tipos dos catálogos em /data. Servem para o TypeScript avisar quando
-// um arquivo JSON estiver fora do formato esperado.
-
-/** Termo do vocabulário controlado (12 adjetivos de sensação). */
 export interface VocabularyTerm {
-  id: string; // usado como "tag" nos catálogos, ex.: "confiavel"
-  label: string; // texto exibido na tela, ex.: "confiável"
-  hint: string; // explicação curta, enviada ao Gemini para ele entender o termo
+  id: string;
+  label: string;
+  hint: string;
 }
 
 export interface FormOption {
@@ -13,20 +9,28 @@ export interface FormOption {
   label: string;
 }
 
+export interface FormOptions {
+  projectTypes: FormOption[];
+  segments: FormOption[];
+  audiences: FormOption[];
+}
+
+export type FontRole = "heading" | "body";
+
 export interface FontItem {
   id: string;
-  name: string; // nome da família no Google Fonts
-  category: "sans-serif" | "serif" | "display" | "handwriting";
-  roles: Array<"heading" | "body">; // título, texto ou ambos
-  tags: string[]; // ids do vocabulário
+  name: string;
+  category: string;
+  roles: FontRole[];
+  tags: string[];
   url: string;
 }
 
-export interface IconLibraryItem {
+export interface IconLibrary {
   id: string;
   name: string;
   url: string;
-  style: string; // descrição curta mostrada na tela
+  style: string;
   tags: string[];
 }
 
@@ -35,13 +39,51 @@ export interface ReferenceItem {
   name: string;
   url: string;
   description: string;
-  segments: string[]; // ids de segmento do formulário
+  segments: string[];
   tags: string[];
 }
 
-export interface DesignGalleryItem {
+export interface DesignGallery {
   id: string;
   name: string;
   url: string;
-  searchUrlTemplate: string; // contém {query}
+  searchUrlTemplate: string;
+}
+
+export interface CatalogSnapshot {
+  vocabulary: VocabularyTerm[];
+  formOptions: FormOptions;
+  fonts: FontItem[];
+  iconLibraries: IconLibrary[];
+  references: ReferenceItem[];
+  designGalleries: DesignGallery[];
+}
+
+export interface CompactFont {
+  id: string;
+  name: string;
+  category: string;
+  roles: FontRole[];
+  tags: string[];
+}
+
+export interface CompactIcon {
+  id: string;
+  name: string;
+  style: string;
+  tags: string[];
+}
+
+export interface CompactReference {
+  id: string;
+  name: string;
+  description: string;
+  segments: string[];
+  tags: string[];
+}
+
+export interface CompactCatalogs {
+  fonts: CompactFont[];
+  iconLibraries: CompactIcon[];
+  references: CompactReference[];
 }

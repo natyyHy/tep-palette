@@ -1,16 +1,17 @@
 "use client";
 
 import { useCopy } from "@/components/ui/useCopy";
-import type { Palette } from "@/lib/kit-types";
+import type { KitPalette } from "@/lib/kit-types";
 import { Justification } from "./Justification";
 
-const edges = (i: number, last: number) => (i === 0 ? "rounded-l-swatch" : i === last ? "rounded-r-swatch" : "");
+const edges = (i: number, last: number) =>
+  i === 0 ? "rounded-l-swatch" : i === last ? "rounded-r-swatch" : "";
 
 // Paletas (RF05, RF06, RF12): a cor de texto vem calculada pelo código; o valor da razão não aparece.
-export function PalettesBlock({ palettes }: { palettes: Palette[] }) {
+export function PalettesBlock({ palettes }: { palettes: KitPalette[] }) {
   const { copied, copy } = useCopy();
 
-  const swatchRow = (palette: Palette, kind: "fundo" | "texto") => (
+  const swatchRow = (palette: KitPalette, kind: "fundo" | "texto") => (
     <ul className="flex h-85">
       {palette.colors.map((c, i) => {
         const value = kind === "fundo" ? c.hex : c.textColor;
@@ -20,9 +21,19 @@ export function PalettesBlock({ palettes }: { palettes: Palette[] }) {
             <button
               type="button"
               onClick={() => copy(value, key)}
-              aria-label={kind === "fundo" ? `Copiar a cor ${c.hex}` : `Copiar a cor de texto ${c.textColor} para o fundo ${c.hex}`}
-              title={kind === "fundo" ? `Copiar ${c.hex}` : `Copiar a cor de texto ${c.textColor}`}
-              className={`group flex size-full items-center justify-center text-16 ${kind === "fundo" ? edges(i, palette.colors.length - 1) : ""}`}
+              aria-label={
+                kind === "fundo"
+                  ? `Copiar a cor ${c.hex}`
+                  : `Copiar a cor de texto ${c.textColor} para o fundo ${c.hex}`
+              }
+              title={
+                kind === "fundo"
+                  ? `Copiar ${c.hex}`
+                  : `Copiar a cor de texto ${c.textColor}`
+              }
+              className={`group flex size-full items-center justify-center text-16 ${
+                kind === "fundo" ? edges(i, palette.colors.length - 1) : ""
+              }`}
               style={{ backgroundColor: c.hex, color: c.textColor }}
             >
               {copied === key ? (
@@ -34,7 +45,9 @@ export function PalettesBlock({ palettes }: { palettes: Palette[] }) {
               ) : (
                 <>
                   <span className="group-hover:hidden group-focus-visible:hidden">Texto</span>
-                  <span className="hidden group-hover:inline group-focus-visible:inline">{c.textColor}</span>
+                  <span className="hidden group-hover:inline group-focus-visible:inline">
+                    {c.textColor}
+                  </span>
                 </>
               )}
             </button>
@@ -62,7 +75,9 @@ export function PalettesBlock({ palettes }: { palettes: Palette[] }) {
         ))}
       </div>
 
-      <Justification items={palettes.map((p) => ({ label: p.name, text: p.justification }))} />
+      <Justification
+        items={palettes.map((p) => ({ label: p.name, text: p.justification }))}
+      />
     </div>
   );
 }

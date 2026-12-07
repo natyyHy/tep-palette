@@ -1,11 +1,11 @@
-// Erro esperado (IA fora do ar, limite de uso, chave ausente...).
-// A mensagem é mostrada ao usuário; o status vira o código HTTP da rota.
 export class ServiceError extends Error {
   readonly status: number;
+  readonly fields?: Record<string, string>;
 
-  constructor(message: string, status: number) {
+  constructor(status: number, message: string, fields?: Record<string, string>) {
     super(message);
     this.name = "ServiceError";
     this.status = status;
+    this.fields = fields;
   }
 }

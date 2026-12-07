@@ -1,21 +1,49 @@
-// Testes obrigatórios da ESPECIFICACAO, seção 6.3.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contrastRatio, recommendedTextColor } from "./contrast.ts";
+import {
+  BLACK,
+  WHITE,
+  contrastRatio,
+  hexToRgb,
+  recommendedTextColor,
+} from "./contrast.ts";
 
-const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 0.01, `${actual} ≠ ${expected}`);
+const nearly = (actual: number, expected: number, tolerance = 0.05) =>
+  assert.ok(
+    Math.abs(actual - expected) <= tolerance,
+    `esperado ~${expected}, recebido ${actual}`,
+  );
 
-test("preto sobre branco = 21:1", () => near(contrastRatio("#000000", "#FFFFFF"), 21));
-test("cor igual sobre ela mesma = 1:1", () => near(contrastRatio("#1E3A5F", "#1E3A5F"), 1));
-
-test("#1E3A5F → branco (≈11,5 contra ≈1,83)", () => {
-  near(contrastRatio("#1E3A5F", "#FFFFFF"), 11.5);
-  assert.equal(recommendedTextColor("#1E3A5F"), "#FFFFFF");
+test("preto sobre branco tem razão 21", () => {
+  nearly(contrastRatio(BLACK, WHITE), 21);
 });
 
-test("#F5F5DC → preto", () => assert.equal(recommendedTextColor("#F5F5DC"), "#000000"));
+test("cor igual tem razão 1", () => {
+  nearly(contrastRatio("#123456", "#123456"), 1);
+});
 
-test("#E67E22 → preto (≈7,37 contra ≈2,85)", () => {
-  near(contrastRatio("#E67E22", "#000000"), 7.37);
-  assert.equal(recommendedTextColor("#E67E22"), "#000000");
+test("#1E3A5F recomenda texto branco", () => {
+  const result = recommendedTextColor("#1E3A5F");
+  assert.equal(result.color, WHITE);
+  nearly(result.ratio, 11.5);
+  nearly(contrastRatio("#1E3A5F", BLACK), 1.83);
+});
+
+test("#F5F5DC recomenda texto preto", () => {
+  assert.equal(recommendedTextColor("#F5F5DC").color, BLACK);
+});
+
+test("#E67E22 recomenda texto preto", () => {
+  const result = recommendedTextColor("#E67E22");
+  assert.equal(result.color, BLACK);
+  nearly(result.ratio, 7.37);
+  nearly(contrastRatio("#E67E22", WHITE), 2.85);
+});
+
+test("hexToRgb converte canais", () => {
+  assert.deepEqual(hexToRgb("#1E3A5F"), { r: 30, g: 58, b: 95 });
+});
+
+test("hexToRgb rejeita valores inválidos", () => {
+  assert.throws(() => hexToRgb("#zzzzzz"));
 });

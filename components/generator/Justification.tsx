@@ -13,7 +13,9 @@ export function Justification({
       <strong className="font-bold">Por quê?:</strong>{" "}
       {items.map((item, i) => (
         <span key={i}>
-          {showLabels && items.length > 1 && <span className="font-medium text-white">{item.label}: </span>}
+          {showLabels && items.length > 1 && (
+            <span className="font-medium text-white">{item.label}: </span>
+          )}
           {item.text}{" "}
         </span>
       ))}

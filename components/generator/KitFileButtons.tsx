@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { buttonStyles } from "@/components/ui/button-styles";
 
 interface Props {
-  /** Texto do kit pronto para baixar; null quando ainda não há kit. */
+  /** Texto do kit pronto para baixar; null quando ainda não há kit completo. */
   exportJson: string | null;
   onImport: (json: string) => void;
 }
@@ -16,8 +16,13 @@ export function KitFileButtons({ exportJson, onImport }: Props) {
 
   function download() {
     if (!exportJson) return;
-    const url = URL.createObjectURL(new Blob([exportJson], { type: "application/json" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: "kit-palette-ai.json" });
+    const url = URL.createObjectURL(
+      new Blob([exportJson], { type: "application/json" }),
+    );
+    const a = Object.assign(document.createElement("a"), {
+      href: url,
+      download: "kit-palette-ai.json",
+    });
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -29,16 +34,25 @@ export function KitFileButtons({ exportJson, onImport }: Props) {
         type="file"
         accept="application/json,.json"
         className="hidden"
-        onChange={async (e) => {
-          const file = e.target.files?.[0];
-          e.target.value = ""; // permite importar o mesmo arquivo de novo
+        onChange={async (event) => {
+          const file = event.target.files?.[0];
+          event.target.value = ""; // permite importar o mesmo arquivo de novo
           if (file) onImport(await file.text());
         }}
       />
-      <button type="button" onClick={() => input.current?.click()} className={`${buttonStyles.import} w-158`}>
+      <button
+        type="button"
+        onClick={() => input.current?.click()}
+        className={`${buttonStyles.import} w-158`}
+      >
         Importar <Upload className="size-16" aria-hidden="true" />
       </button>
-      <button type="button" onClick={download} disabled={!exportJson} className={`${buttonStyles.export} w-141`}>
+      <button
+        type="button"
+        onClick={download}
+        disabled={!exportJson}
+        className={`${buttonStyles.export} w-141`}
+      >
         Exportar <Download className="size-16" aria-hidden="true" />
       </button>
     </div>

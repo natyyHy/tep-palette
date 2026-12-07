@@ -130,6 +130,94 @@
         "acolhedor",
         "criativo"
       ]
+    },
+    {
+      "id": "feather",
+      "name": "Feather Icons",
+      "url": "https://feathericons.com",
+      "style": "linear · traço fino e uniforme",
+      "tags": [
+        "minimalista",
+        "calmo",
+        "moderno"
+      ]
+    },
+    {
+      "id": "simple-icons",
+      "name": "Simple Icons",
+      "url": "https://simpleicons.org",
+      "style": "logotipos de marcas · monocromático",
+      "tags": [
+        "moderno",
+        "confiavel",
+        "minimalista"
+      ]
+    },
+    {
+      "id": "fluent-ui",
+      "name": "Fluent UI System Icons",
+      "url": "https://github.com/microsoft/fluentui-system-icons",
+      "style": "arredondado · preenchido ou contorno",
+      "tags": [
+        "moderno",
+        "acolhedor",
+        "confiavel"
+      ]
+    },
+    {
+      "id": "octicons",
+      "name": "Octicons",
+      "url": "https://primer.style/octicons/",
+      "style": "técnico · traço simples",
+      "tags": [
+        "confiavel",
+        "minimalista",
+        "robusto"
+      ]
+    },
+    {
+      "id": "radix-icons",
+      "name": "Radix Icons",
+      "url": "https://www.radix-ui.com/icons",
+      "style": "geométrico · traço fino de 15px",
+      "tags": [
+        "minimalista",
+        "moderno",
+        "calmo"
+      ]
+    },
+    {
+      "id": "material-design-icons",
+      "name": "Material Design Icons",
+      "url": "https://pictogrammers.com/library/mdi/",
+      "style": "vasto · contorno e preenchido",
+      "tags": [
+        "moderno",
+        "confiavel",
+        "robusto"
+      ]
+    },
+    {
+      "id": "eva-icons",
+      "name": "Eva Icons",
+      "url": "https://akveo.github.io/eva-icons/",
+      "style": "arredondado · contorno ou preenchido",
+      "tags": [
+        "divertido",
+        "acolhedor",
+        "moderno"
+      ]
+    },
+    {
+      "id": "boxicons",
+      "name": "Boxicons",
+      "url": "https://boxicons.com",
+      "style": "contorno, preenchido e marcas",
+      "tags": [
+        "moderno",
+        "acolhedor",
+        "criativo"
+      ]
     }
   ]
 }

@@ -8,7 +8,7 @@
 @theme {
   /* Cores */
   --color-*: initial;
-  --color-bg: #160336; /* fundo-base das três telas */
+  --color-bg: #160336; /* fundo-base da tela */
   --color-neutral: #cbbfe8; /* rótulos, títulos de cartão, descrições; estado vazio = neutral/70 */
   --color-white: #ffffff; /* valores dos campos, chips, Gerar Ideias, Copiar nomes */
   --color-btn: #9c7adf;
@@ -55,12 +55,10 @@
 
   /* Raios */
   --radius-*: initial;
-  --radius-pill: 154px; /* botões da página inicial, campos, selects, chips, Importar/Exportar */
+  --radius-pill: 154px; /* campos, selects, chips, Importar/Exportar */
   --radius-generate: 53px; /* Gerar Ideias */
   --radius-action: 59px; /* Regenerar, Copiar nomes, Abrir */
   --radius-textarea: 15px; /* área de descrição */
-  --radius-benefit: 32px; /* cartões de benefícios */
-  --radius-audience: 37px; /* cartões de público */
   --radius-card: 23px; /* cartões principais da interface */
   --radius-subcard: 11px; /* subcartões de Tipografias / Ícones */
   --radius-reference: 13px; /* subcartões de Referências */
@@ -70,8 +68,8 @@
   /* Desfoque de fundo (backdrop-blur-*) */
   --blur-*: initial;
   --blur-header: 27.94px; /* cabeçalho e rodapé */
-  --blur-glass: 122.7px; /* benefícios e painel lateral */
-  --blur-card: 39px; /* cartões de público e cartões principais */
+  --blur-glass: 122.7px; /* painel lateral */
+  --blur-card: 39px; /* cartões principais */
 
   /* Sombra dos cartões de conteúdo: #0B0B0B a 19%, deslocamento −1/0, desfoque 60,20 */
   --shadow-*: initial;
@@ -106,7 +104,7 @@
   color: transparent;
 }
 
-/* Vidro dos benefícios e do painel lateral: branco 5% + degradê a 20% de opacidade. */
+/* Painel lateral: branco 5% + degradê a 20% de opacidade. */
 @utility bg-glass-gradient {
   background-image:
     linear-gradient(rgb(255 255 255 / 5%), rgb(255 255 255 / 5%)),
@@ -118,7 +116,7 @@
     );
 }
 
-/* Borda de 2 px em degradê (Começar, Gerar Ideias, círculos dos passos). O miolo usa bg. */
+/* Borda de 2 px em degradê (Gerar Ideias). O miolo usa bg. */
 @utility border-gradient-brand {
   border: 2px solid transparent;
   background:
@@ -134,7 +132,7 @@
     linear-gradient(to top right, var(--gradient-brand-stops)) border-box;
 }
 
-/* Manchas de cor desfocadas do fundo das telas (prints do Figma), feitas só com as cores do degradê. */
+/* Manchas de cor desfocadas do fundo da tela (prints do Figma), feitas só com as cores do degradê. */
 @utility bg-aurora {
   background-color: var(--color-bg);
   background-image:
@@ -151,6 +149,11 @@
 :root {
   /* O mascote (iframe) também é escuro; esquemas iguais evitam fundo opaco no iframe. */
   color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {

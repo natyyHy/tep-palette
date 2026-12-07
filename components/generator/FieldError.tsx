@@ -1,8 +1,8 @@
-export function FieldError({ id, messages }: { id: string; messages?: string[] }) {
-  if (!messages?.length) return null;
+export function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
   return (
     <p id={id} className="mt-6 text-12 text-error">
-      {messages[0]}
+      {message}
     </p>
   );
 }

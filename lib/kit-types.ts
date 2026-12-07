@@ -1,51 +1,70 @@
-// Formato do kit que a rota devolve para a tela (já validado e enriquecido pelo código).
-import type { FontItem, IconLibraryItem, ReferenceItem } from "./catalog-types.ts";
-import type { TextColor } from "./contrast.ts";
-import type { Photo } from "./images/image-search.ts";
+import type { FontItem, IconLibrary } from "./catalog-types";
 
-// Nomes iguais às chaves do JSON do Gemini (ESPECIFICACAO, seção 5).
-export const BLOCK_NAMES = ["palettes", "fontPairs", "iconLibraries", "imageQueries", "references"] as const;
+export const BLOCK_NAMES = [
+  "palettes",
+  "fontPairs",
+  "iconLibraries",
+  "imageQueries",
+  "references",
+] as const;
+
 export type BlockName = (typeof BLOCK_NAMES)[number];
 
-export interface Palette {
+export interface KitColor {
+  hex: string;
+  textColor: string;
+}
+
+export interface KitPalette {
   name: string;
-  colors: Array<{ hex: string; textColor: TextColor }>;
+  colors: KitColor[];
   justification: string;
 }
 
-export interface FontPair {
-  heading: FontItem;
-  body: FontItem;
+export interface KitFontPair {
+  headingFont: FontItem;
+  bodyFont: FontItem;
   justification: string;
 }
 
-export interface IconSuggestion {
-  library: IconLibraryItem;
+export interface KitIconLibrary {
+  library: IconLibrary;
   justification: string;
 }
 
-export interface ImageSuggestion {
+export interface KitImage {
+  url: string;
+  alt: string;
+  creditName: string;
+  creditUrl: string;
+  pageUrl?: string;
+  provider?: string;
+}
+
+export interface KitImageGroup {
   query: string;
   justification: string;
-  photos: Photo[];
-}
-
-export interface ReferencesBlock {
-  items: Array<{ reference: ReferenceItem; justification: string }>;
-  // Preenchido quando há menos de 4 referências compatíveis (RF10).
-  galleries: Array<{ name: string; url: string }>;
-}
-
-export interface ImagesBlock {
-  items: ImageSuggestion[];
-  // A busca de imagens pode falhar sem derrubar o kit (ESPECIFICACAO, 6.4).
+  photos: KitImage[];
   error?: string;
 }
 
+export interface KitReference {
+  /** Id no catálogo (ausente nas galerias). */
+  id?: string;
+  /** Id da galeria em `design-galleries.json` (ausente nas referências do catálogo). */
+  galleryId?: string;
+  name: string;
+  url: string;
+  description: string;
+  justification: string;
+  tags?: string[];
+  isGallery?: boolean;
+}
+
 export interface Kit {
-  palettes: Palette[];
-  fontPairs: FontPair[];
-  iconLibraries: IconSuggestion[];
-  imageQueries: ImagesBlock;
-  references: ReferencesBlock;
+  palettes: KitPalette[];
+  fontPairs: KitFontPair[];
+  iconLibraries: KitIconLibrary[];
+  images: KitImageGroup[];
+  references: KitReference[];
 }

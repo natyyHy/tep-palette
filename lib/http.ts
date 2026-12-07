@@ -1,31 +1,58 @@
-// Chamada HTTP aos serviços externos (Gemini, Unsplash, Pexels), traduzindo
-// falhas em mensagens para o usuário (RNF06).
-import { ServiceError } from "./service-error.ts";
+import { ServiceError } from "./service-error";
 
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+interface FetchJsonOptions {
+  method?: string;
+  headers?: Record<string, string>;
+  body?: string;
+  timeoutMs?: number;
+  serviceName: string;
+}
 
-export async function fetchJson(url: string, init: RequestInit, service: string): Promise<unknown> {
-  let res: Response;
+export async function fetchJson<T>(
+  url: string,
+  options: FetchJsonOptions,
+): Promise<T> {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    options.timeoutMs ?? 20000,
+  );
+
   try {
-    // 90 s: sob carga, o Gemini já levou mais de 60 s para montar o kit.
-    res = await fetch(url, { ...init, signal: AbortSignal.timeout(90_000) });
+    const response = await fetch(url, {
+      method: options.method ?? "GET",
+      headers: options.headers,
+      body: options.body,
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      if (response.status === 429) {
+        throw new ServiceError(
+          429,
+          "Muitas solicitações em pouco tempo. Aguarde um instante e tente de novo.",
+        );
+      }
+      throw new ServiceError(
+        502,
+        `O serviço ${options.serviceName} respondeu com erro (${response.status}).`,
+      );
+    }
+
+    return (await response.json()) as T;
   } catch (error) {
-    if (error instanceof Error && error.name === "TimeoutError") {
-      throw new ServiceError(`${capitalize(service)} demorou demais para responder. Tente de novo em instantes.`, 504);
+    if (error instanceof ServiceError) throw error;
+    if (error instanceof Error && error.name === "AbortError") {
+      throw new ServiceError(
+        504,
+        `O serviço ${options.serviceName} demorou demais para responder.`,
+      );
     }
-    throw new ServiceError(`Não foi possível falar com ${service}. Verifique a conexão e tente de novo.`, 503);
+    throw new ServiceError(
+      502,
+      `Não foi possível falar com o serviço ${options.serviceName}.`,
+    );
+  } finally {
+    clearTimeout(timeout);
   }
-  if (res.status === 429) {
-    throw new ServiceError(`O limite de uso de ${service} foi atingido. Aguarde um pouco e tente de novo.`, 429);
-  }
-  if (!res.ok) {
-    // Detalhe técnico só no log do servidor; o usuário recebe a mensagem curta.
-    console.error(`${service} respondeu ${res.status}:`, await res.text().catch(() => ""));
-    // 503 = serviço sobrecarregado (ex.: pico de demanda no Gemini); passa sozinho.
-    if (res.status === 503) {
-      throw new ServiceError(`${capitalize(service)} está com muita demanda agora. Tente de novo em alguns minutos.`, 503);
-    }
-    throw new ServiceError(`${capitalize(service)} respondeu com erro. Tente de novo em instantes.`, 502);
-  }
-  return res.json();
 }

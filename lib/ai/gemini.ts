@@ -1,14 +1,17 @@
-// Adaptador do Google Gemini (API REST generateContent com resposta estruturada).
-// Doc: https://ai.google.dev/gemini-api/docs/structured-output
-import { responseJsonSchema } from "../ai-response.ts";
-import type { KitRequest } from "../form-schema.ts";
-import { fetchJson } from "../http.ts";
-import type { BlockName } from "../kit-types.ts";
-import type { BlockSuggester } from "./block-suggester.ts";
-import { buildUserPrompt, SYSTEM_RULES } from "./prompt.ts";
+import "server-only";
+import { buildPrompt } from "./prompt";
+import { buildGeminiResponseSchema } from "../ai-response";
+import { fetchJson } from "../http";
+import { ServiceError } from "../service-error";
+import type { BlockName, BlockSuggester, SuggestContext } from "./block-suggester";
 
-interface GenerateContentResponse {
-  candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+interface GeminiPart {
+  text?: string;
+}
+
+interface GeminiResponse {
+  candidates?: { content?: { parts?: GeminiPart[] } }[];
+  promptFeedback?: { blockReason?: string };
 }
 
 export class GeminiSuggester implements BlockSuggester {
@@ -20,28 +23,56 @@ export class GeminiSuggester implements BlockSuggester {
     this.model = model;
   }
 
-  async suggest(blocks: readonly BlockName[], request: KitRequest) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
+  async suggest(context: SuggestContext, onlyBlock?: BlockName): Promise<unknown> {
+    const { system, user } = buildPrompt(context, onlyBlock);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      this.model,
+    )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
+
     const body = {
-      system_instruction: { parts: [{ text: SYSTEM_RULES }] },
-      contents: [{ role: "user", parts: [{ text: buildUserPrompt(blocks, request) }] }],
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
       generationConfig: {
         responseMimeType: "application/json",
-        responseJsonSchema: responseJsonSchema(blocks),
+        responseSchema: buildGeminiResponseSchema(context.catalogs),
+        temperature: 1,
       },
     };
-    const data = (await fetchJson(
-      url,
-      { method: "POST", headers: { "x-goog-api-key": this.apiKey, "Content-Type": "application/json" }, body: JSON.stringify(body) },
-      "a IA",
-    )) as GenerateContentResponse;
 
-    const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+    const data = await fetchJson<GeminiResponse>(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      timeoutMs: 30000,
+      serviceName: "Gemini",
+    });
+
+    if (data.promptFeedback?.blockReason) {
+      throw new ServiceError(
+        502,
+        "A IA recusou o pedido. Revise a descrição e tente de novo.",
+      );
+    }
+
+    const text =
+      data.candidates?.[0]?.content?.parts
+        ?.map((part) => part.text ?? "")
+        .join("") ?? "";
+
+    if (!text) {
+      throw new ServiceError(
+        502,
+        "Não recebemos uma resposta da IA. Tente de novo.",
+      );
+    }
+
     try {
-      return JSON.parse(text) as Partial<Record<BlockName, unknown>>;
+      return JSON.parse(text) as unknown;
     } catch {
-      // Resposta cortada ou bloqueada: devolve vazio e o orquestrador pede de novo.
-      return {};
+      throw new ServiceError(
+        502,
+        "A IA devolveu um formato inválido. Tente de novo.",
+      );
     }
   }
 }

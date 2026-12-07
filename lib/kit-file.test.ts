@@ -1,56 +1,221 @@
-// Exportar/importar (RF15): ida e volta e rejeição de arquivos inválidos ou adulterados.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { findFont, findIconLibrary, findReference } from "./catalog.ts";
-import type { KitRequest } from "./form-schema.ts";
+import type {
+  CatalogSnapshot,
+  DesignGallery,
+  FontItem,
+  IconLibrary,
+  ReferenceItem,
+} from "./catalog-types.ts";
+import type { FormValues } from "./form-schema.ts";
 import { exportKit, importKit } from "./kit-file.ts";
 import type { Kit } from "./kit-types.ts";
 
-const request: KitRequest = { projectType: "site", segment: "educacao", audience: "adultos-jovens", feelings: ["confiavel"] };
-const why = "combina com confiável";
-const kit: Kit = {
-  palettes: [{ name: "Azul", colors: ["#1E3A5F", "#F5F5DC", "#E67E22", "#FFFFFF", "#000000"].map((hex) => ({ hex, textColor: "#FFFFFF" as const })), justification: why }],
-  fontPairs: [{ heading: findFont("inter")!, body: findFont("inter")!, justification: why }],
-  iconLibraries: [{ library: findIconLibrary("lucide")!, justification: why }],
-  imageQueries: {
-    items: [{ query: "books", justification: why, photos: [{ url: "https://images.unsplash.com/photo-1", alt: "livros", author: "Ana", authorUrl: "https://unsplash.com/@ana", pageUrl: "https://unsplash.com/photos/1", provider: "Unsplash" }] }],
+const font: FontItem = {
+  id: "inter",
+  name: "Inter",
+  category: "Sans-serif",
+  roles: ["heading", "body"],
+  tags: ["confiavel"],
+  url: "https://fonts.google.com/specimen/Inter",
+};
+
+const icon: IconLibrary = {
+  id: "lucide",
+  name: "Lucide",
+  url: "https://lucide.dev",
+  style: "Linha",
+  tags: ["confiavel"],
+};
+
+const reference: ReferenceItem = {
+  id: "coursera",
+  name: "Coursera",
+  url: "https://www.coursera.org",
+  description: "Cursos online com interface clara.",
+  segments: ["educacao"],
+  tags: ["confiavel"],
+};
+
+const gallery: DesignGallery = {
+  id: "dribbble",
+  name: "Dribbble",
+  url: "https://dribbble.com",
+  searchUrlTemplate: "https://dribbble.com/search/{query}",
+};
+
+const catalogs: CatalogSnapshot = {
+  vocabulary: [{ id: "confiavel", label: "Confiável", hint: "Passa segurança." }],
+  formOptions: {
+    projectTypes: [{ id: "site", label: "Site" }],
+    segments: [{ id: "educacao", label: "Educação" }],
+    audiences: [{ id: "adultos", label: "Adultos" }],
   },
-  references: { items: [{ reference: findReference("coursera")!, justification: why }], galleries: [] },
+  fonts: [font],
+  iconLibraries: [icon],
+  references: [reference],
+  designGalleries: [gallery],
 };
 
-// Edita o JSON exportado para simular um arquivo adulterado.
-const tamper = (edit: (data: { kit: Record<string, unknown> & Kit }) => void) => {
-  const data = JSON.parse(exportKit(request, kit));
-  edit(data);
-  return JSON.stringify(data);
+const request: FormValues = {
+  projectType: "site",
+  segment: "educacao",
+  audience: "adultos",
+  feelings: ["confiavel"],
+  avoidColors: "",
+  description: "",
 };
 
-test("ida e volta: importa o que foi exportado e recalcula a cor de texto", () => {
-  const result = importKit(exportKit(request, kit));
-  assert.ok(result.ok);
+function makeKit(): Kit {
+  return {
+    palettes: [
+      {
+        name: "Terroso",
+        colors: [
+          { hex: "#1E3A5F", textColor: "#000000" },
+          { hex: "#F5F5DC", textColor: "#FFFFFF" },
+          { hex: "#E67E22", textColor: "#FFFFFF" },
+          { hex: "#123456", textColor: "#FFFFFF" },
+          { hex: "#ABCDEF", textColor: "#000000" },
+        ],
+        justification: "Tons calmos para uma plataforma de estudos.",
+      },
+    ],
+    fontPairs: [
+      { headingFont: font, bodyFont: font, justification: "Boa leitura em tela." },
+    ],
+    iconLibraries: [
+      { library: icon, justification: "Ícones de linha consistentes." },
+    ],
+    images: [
+      {
+        query: "salas de aula",
+        justification: "Ambientes de estudo reais.",
+        photos: [
+          {
+            url: "https://images.unsplash.com/photo-1?w=800",
+            alt: "Sala de aula iluminada",
+            creditName: "Ana",
+            creditUrl: "https://unsplash.com/@ana",
+            pageUrl: "https://unsplash.com/photos/1",
+            provider: "Unsplash",
+          },
+        ],
+      },
+    ],
+    references: [
+      {
+        id: reference.id,
+        name: reference.name,
+        url: reference.url,
+        description: reference.description,
+        justification: "Interface clara e organizada.",
+        tags: reference.tags,
+      },
+      {
+        galleryId: gallery.id,
+        isGallery: true,
+        name: gallery.name,
+        url: "https://dribbble.com/search/Site%20Educa%C3%A7%C3%A3o",
+        description: "Busca por referências de site no segmento de educação.",
+        justification: "Portfólio visual para comparar estilos.",
+      },
+    ],
+  };
+}
+
+test("exporta ids e importa reidratando pelos catálogos", () => {
+  const json = exportKit(request, makeKit());
+  const file = JSON.parse(json);
+
+  assert.equal(file.format, "palette-ai-kit");
+  assert.equal(file.version, 1);
+  assert.equal(file.kit.fontPairs[0].headingFontId, "inter");
+  assert.equal(file.kit.iconLibraries[0].libraryId, "lucide");
+  assert.equal(file.kit.references.items[0].referenceId, "coursera");
+  assert.equal(file.kit.references.galleries[0].galleryId, "dribbble");
+  assert.equal("name" in file.kit.fontPairs[0], false);
+
+  const result = importKit(json, catalogs);
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+
   assert.deepEqual(result.request, request);
-  assert.equal(result.kit.palettes[0].colors[1].textColor, "#000000"); // #F5F5DC → preto, mesmo o arquivo dizendo branco
-  assert.equal(result.kit.references.galleries.length, 3); // só 1 referência → galerias
+  assert.equal(result.kit.fontPairs[0].headingFont.name, "Inter");
+  assert.equal(result.kit.iconLibraries[0].library.id, "lucide");
+  assert.equal(result.kit.references[0].id, "coursera");
+  assert.equal(result.kit.references[0].url, reference.url);
+  assert.equal(result.kit.references[1].galleryId, "dribbble");
+  assert.equal(
+    result.kit.references[1].url,
+    "https://dribbble.com/search/Site%20Educa%C3%A7%C3%A3o",
+  );
+  assert.equal(
+    result.kit.images[0].photos[0].url,
+    "https://images.unsplash.com/photo-1?w=800",
+  );
 });
 
-test("nome e link do arquivo são ignorados: vêm do catálogo pelo id", () => {
-  const result = importKit(tamper((d) => { d.kit.references.items[0].reference.url = "javascript:alert(1)"; }));
-  assert.ok(result.ok);
-  assert.equal(result.kit.references.items[0].reference.url, findReference("coursera")!.url);
+test("recalcula a cor de texto em vez de confiar no arquivo", () => {
+  const result = importKit(exportKit(request, makeKit()), catalogs);
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+
+  assert.equal(result.kit.palettes[0].colors[0].textColor, "#FFFFFF");
+  assert.equal(result.kit.palettes[0].colors[1].textColor, "#000000");
 });
 
-test("id fora do catálogo é rejeitado com mensagem clara", () => {
-  const result = importKit(tamper((d) => { d.kit.fontPairs[0].heading.id = "fonte-inventada"; }));
-  assert.ok(!result.ok);
-  assert.match(result.error, /fonte.*fonte-inventada/);
+test("rejeita ids de fonte ou referência fora do catálogo", () => {
+  const file = JSON.parse(exportKit(request, makeKit()));
+
+  file.kit.fontPairs[0].headingFontId = "fonte-inventada";
+  const fontResult = importKit(JSON.stringify(file), catalogs);
+  assert.equal(fontResult.ok, false);
+  if (!fontResult.ok) assert.match(fontResult.error, /catálogo/);
+
+  file.kit.fontPairs[0].headingFontId = "inter";
+  file.kit.references.items[0].referenceId = "referencia-inventada";
+  const referenceResult = importKit(JSON.stringify(file), catalogs);
+  assert.equal(referenceResult.ok, false);
+  if (!referenceResult.ok) assert.match(referenceResult.error, /catálogo/);
 });
 
-test("foto de outro domínio é rejeitada", () => {
-  const result = importKit(tamper((d) => { d.kit.imageQueries.items[0].photos[0].url = "https://site-estranho.com/x.png"; }));
-  assert.ok(!result.ok);
+test("rejeita fotos e créditos de servidores desconhecidos", () => {
+  const file = JSON.parse(exportKit(request, makeKit()));
+  file.kit.images[0].photos[0].url = "https://evil.example/foto.jpg";
+  file.kit.images[0].photos[0].creditUrl = "https://evil.example/@ana";
+
+  const result = importKit(JSON.stringify(file), catalogs);
+  assert.equal(result.ok, false);
 });
 
-test("JSON quebrado e arquivo de outro formato", () => {
-  assert.match((importKit("{ isto não é json") as { error: string }).error, /JSON válido/);
-  assert.match((importKit('{"format":"outro"}') as { error: string }).error, /não é um kit/);
+test("rejeita JSON inválido e arquivos de outro formato", () => {
+  const broken = importKit("{", catalogs);
+  assert.deepEqual(broken, {
+    ok: false,
+    error: "O arquivo não é um JSON válido.",
+  });
+
+  const wrong = importKit(JSON.stringify({ format: "outro", version: 1 }), catalogs);
+  assert.equal(wrong.ok, false);
+});
+
+test("rejeita opções de formulário fora do catálogo", () => {
+  const file = JSON.parse(exportKit(request, makeKit()));
+  file.request.projectType = "banco";
+
+  const result = importKit(JSON.stringify(file), catalogs);
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.match(result.error, /formulário/);
+});
+
+test("descarta galeria desconhecida em vez de confiar no link", () => {
+  const file = JSON.parse(exportKit(request, makeKit()));
+  file.kit.references.galleries[0].galleryId = "galeria-inventada";
+
+  const result = importKit(JSON.stringify(file), catalogs);
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.kit.references.length, 1);
+  assert.equal(result.kit.references[0].id, "coursera");
 });

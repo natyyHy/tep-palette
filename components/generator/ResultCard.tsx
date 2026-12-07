@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { buttonStyles } from "@/components/ui/button-styles";
 
-export type BlockState = { status: "empty" } | { status: "loading" } | { status: "error"; message: string } | { status: "ready" };
+export type BlockState =
+  | { status: "empty" }
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ready" };
 
 interface Props {
   id: string;

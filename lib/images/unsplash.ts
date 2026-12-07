@@ -1,17 +1,17 @@
-// Adaptador Unsplash. Regras da API: hotlink das URLs devolvidas e crédito ao
-// fotógrafo e ao Unsplash com parâmetros utm.
-import { fetchJson } from "../http.ts";
-import type { ImageSearch, Photo } from "./image-search.ts";
+import "server-only";
+import { fetchJson } from "../http";
+import type { ImageResult, ImageSearch } from "./image-search";
 
-const UTM = "utm_source=palette_ai&utm_medium=referral";
+interface UnsplashPhoto {
+  urls?: { regular?: string };
+  alt_description?: string | null;
+  description?: string | null;
+  links?: { html?: string };
+  user?: { name?: string; links?: { html?: string } };
+}
 
-interface UnsplashResult {
-  results: Array<{
-    alt_description: string | null;
-    urls: { regular: string };
-    links: { html: string };
-    user: { name: string; links: { html: string } };
-  }>;
+interface UnsplashResponse {
+  results?: UnsplashPhoto[];
 }
 
 export class UnsplashSearch implements ImageSearch {
@@ -21,16 +21,33 @@ export class UnsplashSearch implements ImageSearch {
     this.accessKey = accessKey;
   }
 
-  async search(query: string, count: number): Promise<Photo[]> {
-    const url = `https://api.unsplash.com/search/photos?${new URLSearchParams({ query, per_page: String(count), orientation: "landscape" })}`;
-    const data = (await fetchJson(url, { headers: { Authorization: `Client-ID ${this.accessKey}` } }, "o Unsplash")) as UnsplashResult;
-    return data.results.map((p) => ({
-      url: p.urls.regular,
-      alt: p.alt_description ?? query,
-      author: p.user.name,
-      authorUrl: `${p.user.links.html}?${UTM}`,
-      pageUrl: `${p.links.html}?${UTM}`,
-      provider: "Unsplash",
-    }));
+  async search(query: string): Promise<ImageResult[]> {
+    const url =
+      "https://api.unsplash.com/search/photos" +
+      `?query=${encodeURIComponent(query)}` +
+      "&per_page=3&orientation=landscape&content_filter=high" +
+      `&client_id=${encodeURIComponent(this.accessKey)}`;
+
+    const data = await fetchJson<UnsplashResponse>(url, {
+      serviceName: "Unsplash",
+      timeoutMs: 20000,
+    });
+
+    return (data.results ?? []).flatMap((photo) => {
+      const imageUrl = photo.urls?.regular;
+      const creditName = photo.user?.name;
+      const creditUrl = photo.user?.links?.html;
+      if (!imageUrl || !creditName || !creditUrl) return [];
+      return [
+        {
+          url: imageUrl,
+          alt: photo.alt_description ?? photo.description ?? query,
+          creditName,
+          creditUrl,
+          ...(photo.links?.html ? { pageUrl: photo.links.html } : {}),
+          provider: "Unsplash",
+        },
+      ];
+    });
   }
 }

@@ -2,20 +2,23 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { ImagesBlock as Images } from "@/lib/kit-types";
+import type { KitImageGroup } from "@/lib/kit-types";
 import { Justification } from "./Justification";
 
 const FIRST_ROW = 4;
 
 // Imagens (RF09). As URLs são usadas direto (unoptimized): o Unsplash exige hotlink e crédito ao autor.
-export function ImagesBlock({ data }: { data: Images }) {
+export function ImagesBlock({ groups }: { groups: KitImageGroup[] }) {
   const [showAll, setShowAll] = useState(false);
-  const photos = data.items.flatMap((i) => i.photos);
+  const photos = groups.flatMap((group) => group.photos);
   const visible = showAll ? photos : photos.slice(0, FIRST_ROW);
+  const errors = groups.flatMap((group) => (group.error ? [group.error] : []));
 
   return (
     <div>
-      {data.error && <p className="text-16 text-error">{data.error}</p>}
+      {errors.length > 0 && (
+        <p className="text-16 text-error">{errors.join(" ")}</p>
+      )}
       <ul className="grid grid-cols-4 gap-20">
         {visible.map((photo) => (
           <li key={photo.url}>
@@ -30,13 +33,27 @@ export function ImagesBlock({ data }: { data: Images }) {
               />
               <figcaption className="mt-6 truncate text-12 text-neutral/70">
                 Foto:{" "}
-                <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-                  {photo.author}
-                </a>{" "}
-                ·{" "}
-                <a href={photo.pageUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-                  {photo.provider}
+                <a
+                  href={photo.creditUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-white"
+                >
+                  {photo.creditName}
                 </a>
+                {photo.pageUrl || photo.provider ? (
+                  <>
+                    {" · "}
+                    <a
+                      href={photo.pageUrl ?? photo.creditUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-white"
+                    >
+                      {photo.provider ?? "Unsplash"}
+                    </a>
+                  </>
+                ) : null}
               </figcaption>
             </figure>
           </li>
@@ -45,13 +62,23 @@ export function ImagesBlock({ data }: { data: Images }) {
 
       {photos.length > FIRST_ROW && (
         <div className="mt-20 text-right">
-          <button type="button" onClick={() => setShowAll((v) => !v)} className="text-15 text-neutral hover:text-white">
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            className="text-15 text-neutral hover:text-white"
+          >
             {showAll ? "Ver menos" : "Ver mais…"}
           </button>
         </div>
       )}
 
-      <Justification items={data.items.map((i) => ({ label: i.query, text: i.justification }))} showLabels={false} />
+      <Justification
+        items={groups.map((group) => ({
+          label: group.query,
+          text: group.justification,
+        }))}
+        showLabels={false}
+      />
     </div>
   );
 }

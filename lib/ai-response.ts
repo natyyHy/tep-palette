@@ -1,60 +1,141 @@
-// Contrato da resposta da IA (ESPECIFICACAO, seção 5) e sua validação (RF13).
-// Um esquema Zod por bloco é a fonte única: valida a resposta e gera o
-// JSON Schema enviado ao Gemini, com os ids dos catálogos como enum.
 import { z } from "zod";
-import { fonts, iconLibraries, idsOf, references } from "./catalog.ts";
-import type { BlockName } from "./kit-types.ts";
+import type { CompactCatalogs } from "./catalog-types";
 
-const justification = z.string().trim().min(1);
-const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
+const hexColorSchema = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/, "Cor hexadecimal inválida.");
 
-// A regra "título + texto" do par sai do enum: só entram fontes com o papel certo.
-const headingFontIds = idsOf(fonts.filter((f) => f.roles.includes("heading")));
-const bodyFontIds = idsOf(fonts.filter((f) => f.roles.includes("body")));
+export const paletteItemSchema = z.object({
+  name: z.string().min(1),
+  colors: z.array(hexColorSchema).length(5),
+  justification: z.string().min(1),
+});
 
-const itemSchemas = {
-  palettes: z.object({ name: z.string().trim().min(1), colors: z.array(hex).length(5), justification }),
-  fontPairs: z.object({ headingFontId: z.enum(headingFontIds), bodyFontId: z.enum(bodyFontIds), justification }),
-  iconLibraries: z.object({ libraryId: z.enum(idsOf(iconLibraries)), justification }),
-  imageQueries: z.object({ query: z.string().trim().min(1), justification }),
-  references: z.object({ referenceId: z.enum(idsOf(references)), justification }),
-};
+export const fontPairItemSchema = z.object({
+  headingFontId: z.string().min(1),
+  bodyFontId: z.string().min(1),
+  justification: z.string().min(1),
+});
 
-export type BlockItems = { [B in BlockName]: z.infer<(typeof itemSchemas)[B]> };
+export const iconLibraryItemSchema = z.object({
+  libraryId: z.string().min(1),
+  justification: z.string().min(1),
+});
 
-// Quantidades da ESPECIFICACAO, seção 5. Referências aceitam 0: sem nenhuma
-// compatível, o servidor oferece as galerias de busca (RF10).
-// Imagens: 2 a 3 buscas × até 3 fotos = 6 a 9 imagens.
-export const BLOCK_COUNTS: Record<BlockName, { min: number; max: number }> = {
-  palettes: { min: 3, max: 3 },
-  fontPairs: { min: 3, max: 3 },
-  iconLibraries: { min: 2, max: 2 },
-  imageQueries: { min: 2, max: 3 },
-  references: { min: 0, max: 6 },
-};
+export const imageQueryItemSchema = z.object({
+  query: z.string().min(1),
+  justification: z.string().min(1),
+});
 
-/**
- * Mantém só os itens válidos (id inexistente = item descartado).
- * `complete` diz se sobraram itens suficientes ou se o bloco deve ser pedido de novo.
- */
-export function parseBlockItems<B extends BlockName>(block: B, raw: unknown) {
-  const { min, max } = BLOCK_COUNTS[block];
-  const list = Array.isArray(raw) ? raw : [];
-  const items = list
-    .map((item) => itemSchemas[block].safeParse(item))
-    .filter((r) => r.success)
-    .map((r) => r.data as BlockItems[B])
-    .slice(0, max);
-  return { items, complete: Array.isArray(raw) && items.length >= min };
+export const referenceItemSchema = z.object({
+  referenceId: z.string().min(1),
+  justification: z.string().min(1),
+});
+
+export const aiEnvelopeSchema = z.object({
+  palettes: z.array(z.unknown()).optional(),
+  fontPairs: z.array(z.unknown()).optional(),
+  iconLibraries: z.array(z.unknown()).optional(),
+  imageQueries: z.array(z.unknown()).optional(),
+  references: z.array(z.unknown()).optional(),
+});
+
+export interface GeminiSchema {
+  type: "OBJECT" | "ARRAY" | "STRING";
+  description?: string;
+  properties?: Record<string, GeminiSchema>;
+  required?: string[];
+  items?: GeminiSchema;
+  enum?: string[];
 }
 
-/** JSON Schema da resposta pedida ao Gemini, só com os blocos solicitados. */
-export function responseJsonSchema(blocks: readonly BlockName[]) {
-  const shape = Object.fromEntries(
-    blocks.map((b) => [b, z.array(itemSchemas[b]).min(BLOCK_COUNTS[b].min).max(BLOCK_COUNTS[b].max)]),
-  );
-  // "$schema" não faz parte do que o Gemini aceita no esquema de resposta.
-  const schema: Record<string, unknown> = z.toJSONSchema(z.object(shape));
-  delete schema.$schema;
-  return schema;
+export function buildGeminiResponseSchema(
+  catalogs: CompactCatalogs,
+): GeminiSchema {
+  const headingIds = catalogs.fonts
+    .filter((font) => font.roles.includes("heading"))
+    .map((font) => font.id);
+  const bodyIds = catalogs.fonts
+    .filter((font) => font.roles.includes("body"))
+    .map((font) => font.id);
+  const iconIds = catalogs.iconLibraries.map((icon) => icon.id);
+  const referenceIds = catalogs.references.map((reference) => reference.id);
+
+  return {
+    type: "OBJECT",
+    properties: {
+      palettes: {
+        type: "ARRAY",
+        description: "Três paletas de cinco cores em hexadecimal.",
+        items: {
+          type: "OBJECT",
+          properties: {
+            name: { type: "STRING" },
+            colors: {
+              type: "ARRAY",
+              items: { type: "STRING" },
+            },
+            justification: { type: "STRING" },
+          },
+          required: ["name", "colors", "justification"],
+        },
+      },
+      fontPairs: {
+        type: "ARRAY",
+        description: "Três pares de fontes: título e texto.",
+        items: {
+          type: "OBJECT",
+          properties: {
+            headingFontId: { type: "STRING", enum: headingIds },
+            bodyFontId: { type: "STRING", enum: bodyIds },
+            justification: { type: "STRING" },
+          },
+          required: ["headingFontId", "bodyFontId", "justification"],
+        },
+      },
+      iconLibraries: {
+        type: "ARRAY",
+        description: "Duas bibliotecas de ícones.",
+        items: {
+          type: "OBJECT",
+          properties: {
+            libraryId: { type: "STRING", enum: iconIds },
+            justification: { type: "STRING" },
+          },
+          required: ["libraryId", "justification"],
+        },
+      },
+      imageQueries: {
+        type: "ARRAY",
+        description: "De duas a três buscas de imagem, em inglês.",
+        items: {
+          type: "OBJECT",
+          properties: {
+            query: { type: "STRING" },
+            justification: { type: "STRING" },
+          },
+          required: ["query", "justification"],
+        },
+      },
+      references: {
+        type: "ARRAY",
+        description: "De quatro a seis sites de referência.",
+        items: {
+          type: "OBJECT",
+          properties: {
+            referenceId: { type: "STRING", enum: referenceIds },
+            justification: { type: "STRING" },
+          },
+          required: ["referenceId", "justification"],
+        },
+      },
+    },
+    required: [
+      "palettes",
+      "fontPairs",
+      "iconLibraries",
+      "imageQueries",
+      "references",
+    ],
+  };
 }

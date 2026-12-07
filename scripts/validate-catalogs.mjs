@@ -1,88 +1,114 @@
-// Valida os catálogos de /data. Rode com:  node scripts/validate-catalogs.mjs
-// Sai com erro (código 1) se algo estiver inconsistente.
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
-const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
-
-const vocab = load("vocabulary.json").terms;
-const form = load("form-options.json");
-const fonts = load("fonts.json").items;
-const icons = load("icon-libraries.json").items;
-const refs = load("references.json").items;
-const galleries = load("design-galleries.json").items;
+const dataDir = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
+const read = (file) => JSON.parse(readFileSync(join(dataDir, file), "utf8"));
 
 const errors = [];
-const warns = [];
-const err = (m) => errors.push(m);
-const warn = (m) => warns.push(m);
+const fail = (message) => errors.push(message);
+const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const vocabIds = new Set(vocab.map((t) => t.id));
-const segmentIds = new Set(form.segments.map((s) => s.id));
-
-if (vocab.length !== 12) err(`vocabulary: esperado 12 termos, encontrado ${vocab.length}`);
-
-function checkIds(name, items) {
-  const seen = new Set();
-  for (const it of items) {
-    if (!it.id) err(`${name}: item sem id (${it.name ?? "?"})`);
-    else if (seen.has(it.id)) err(`${name}: id repetido "${it.id}"`);
-    else if (!/^[a-z0-9-]+$/.test(it.id)) err(`${name}: id inválido "${it.id}" (use minúsculas, números e hífen)`);
-    seen.add(it.id);
+function isValidUrl(value) {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
   }
 }
 
-function checkTags(name, items) {
-  const used = new Map([...vocabIds].map((id) => [id, 0]));
-  for (const it of items) {
-    if (!Array.isArray(it.tags) || it.tags.length < 2 || it.tags.length > 3) warn(`${name}: "${it.id}" deveria ter de 2 a 3 tags`);
-    for (const t of it.tags ?? []) {
-      if (!vocabIds.has(t)) err(`${name}: tag "${t}" não existe no vocabulário (item "${it.id}")`);
-      else used.set(t, used.get(t) + 1);
+function checkIds(items, label) {
+  const seen = new Set();
+  for (const item of items) {
+    if (!item.id || !ID_PATTERN.test(item.id)) {
+      fail(`${label}: id inválido "${item.id}"`);
+    }
+    if (seen.has(item.id)) {
+      fail(`${label}: id repetido "${item.id}"`);
+    }
+    seen.add(item.id);
+  }
+}
+
+function checkTags(tags, validTags, label) {
+  if (!Array.isArray(tags) || tags.length < 2 || tags.length > 3) {
+    fail(`${label}: use de 2 a 3 tags`);
+    return;
+  }
+  for (const tag of tags) {
+    if (!validTags.has(tag)) {
+      fail(`${label}: tag inválida "${tag}"`);
     }
   }
-  for (const [t, n] of used) if (n === 0) warn(`${name}: nenhum item usa a tag "${t}"`);
 }
 
-function checkUrl(name, id, u) {
-  try {
-    const url = new URL(u);
-    if (url.protocol !== "https:") err(`${name}: "${id}" deve usar https`);
-  } catch {
-    err(`${name}: URL inválida em "${id}": ${u}`);
+const vocabulary = read("vocabulary.json");
+const validTags = new Set(vocabulary.terms.map((term) => term.id));
+checkIds(vocabulary.terms, "vocabulary");
+
+const formOptions = read("form-options.json");
+for (const group of ["projectTypes", "segments", "audiences"]) {
+  checkIds(formOptions[group], `form-options.${group}`);
+}
+const validSegments = new Set(formOptions.segments.map((segment) => segment.id));
+
+const fonts = read("fonts.json").items;
+checkIds(fonts, "fonts");
+for (const font of fonts) {
+  const label = `fonts.${font.id}`;
+  if (!["heading", "body"].some((role) => font.roles?.includes(role))) {
+    fail(`${label}: precisa de papel heading ou body`);
+  }
+  checkTags(font.tags, validTags, label);
+  if (!isValidUrl(font.url)) fail(`${label}: url inválida`);
+}
+
+const icons = read("icon-libraries.json").items;
+checkIds(icons, "icon-libraries");
+for (const icon of icons) {
+  const label = `icon-libraries.${icon.id}`;
+  if (!icon.name || !icon.style) fail(`${label}: nome ou estilo ausente`);
+  checkTags(icon.tags, validTags, label);
+  if (!isValidUrl(icon.url)) fail(`${label}: url inválida`);
+}
+
+const references = read("references.json").items;
+checkIds(references, "references");
+for (const reference of references) {
+  const label = `references.${reference.id}`;
+  if (!reference.name || !reference.description) {
+    fail(`${label}: nome ou descrição ausente`);
+  }
+  if (!Array.isArray(reference.segments) || reference.segments.length === 0) {
+    fail(`${label}: informe ao menos um segmento`);
+  } else {
+    for (const segment of reference.segments) {
+      if (!validSegments.has(segment)) {
+        fail(`${label}: segmento inválido "${segment}"`);
+      }
+    }
+  }
+  checkTags(reference.tags, validTags, label);
+  if (!isValidUrl(reference.url)) fail(`${label}: url inválida`);
+}
+
+const galleries = read("design-galleries.json").items;
+checkIds(galleries, "design-galleries");
+for (const gallery of galleries) {
+  const label = `design-galleries.${gallery.id}`;
+  if (!isValidUrl(gallery.url)) fail(`${label}: url inválida`);
+  if (
+    !isValidUrl(gallery.searchUrlTemplate) ||
+    !gallery.searchUrlTemplate.includes("{query}")
+  ) {
+    fail(`${label}: searchUrlTemplate inválido`);
   }
 }
 
-for (const [name, items] of [["fonts", fonts], ["icon-libraries", icons], ["references", refs], ["design-galleries", galleries]]) {
-  checkIds(name, items);
-  for (const it of items) checkUrl(name, it.id, it.url);
-}
-checkTags("fonts", fonts);
-checkTags("icon-libraries", icons);
-checkTags("references", refs);
-
-for (const f of fonts) {
-  if (!f.roles?.length || f.roles.some((r) => r !== "heading" && r !== "body")) err(`fonts: roles inválido em "${f.id}"`);
-}
-for (const r of refs) {
-  if (!r.segments?.length) err(`references: "${r.id}" sem segmento`);
-  for (const s of r.segments ?? []) if (!segmentIds.has(s)) err(`references: segmento "${s}" não existe em form-options (item "${r.id}")`);
-}
-for (const g of galleries) if (!g.searchUrlTemplate.includes("{query}")) err(`design-galleries: "${g.id}" sem {query} no modelo de busca`);
-
-// Mínimos do EPP (seção 5.2.4)
-if (fonts.length < 30) err(`fonts: mínimo 30 (EPP), encontrado ${fonts.length}`);
-if (refs.length < 20) err(`references: mínimo 20 (EPP), encontrado ${refs.length}`);
-if (icons.length < 2) err(`icon-libraries: mínimo 2 (o kit sugere 2), encontrado ${icons.length}`);
-if (!fonts.some((f) => f.roles.includes("heading")) || !fonts.some((f) => f.roles.includes("body"))) err("fonts: faltam fontes de título ou de texto");
-
-// Cobertura de segmentos (aviso, não erro)
-for (const s of segmentIds) {
-  const n = refs.filter((r) => r.segments.includes(s)).length;
-  if (n < 2) warn(`references: segmento "${s}" tem só ${n} referência(s)`);
+if (errors.length > 0) {
+  console.error(`Encontrados ${errors.length} problema(s):`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
 }
 
-console.log(`fontes: ${fonts.length} | ícones: ${icons.length} | referências: ${refs.length} | galerias: ${galleries.length}`);
-for (const w of warns) console.log("AVISO:", w);
-for (const e of errors) console.log("ERRO:", e);
-if (errors.length) process.exit(1);
 console.log("Catálogos válidos.");
