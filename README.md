@@ -4,6 +4,10 @@ Aplicação web para ajudar designers de interface a começar a parte visual de 
 
 A IA apenas escolhe itens de catálogos prontos (`data/`) e explica a escolha. Cálculos de contraste e montagem do kit são feitos pelo código.
 
+## Desenvolvimento
+
+A aplicação foi desenvolvida com apoio da ferramenta OpenCode, configurada com o modelo Big Pickle. O modelo seguiu estritamente as determinações de AGENTS.md e sua produção foi verificada pela equipe. Ademais, diante de limitações do OpenCode para analisar imagens, foi utilizado o modelo da Claude para auxiliar na adequação da estilização com base nas imagens de referência.
+
 ## Requisitos
 
 - Node.js 20+ (recomendado: versão LTS)
