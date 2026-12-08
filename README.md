@@ -92,3 +92,5 @@ npm run lint
 ```
 
 Roda o ESLint no projeto.
+
+### Grupo: Lucas Morais e Natiele Grazielly
